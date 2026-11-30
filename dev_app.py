@@ -178,7 +178,7 @@ def order_label(o):
 
 
 def items_text(o):
-    return ", ".join(f"{i['qty']}× {i['name']}" for i in o.get("items", [])) or "(no items listed)"
+    return ", ".join(f"{i['qty']}× {i['name']}" for i in o.get("items", [])) or "café / Grubhub order"
 
 
 def set_mode(mode):
@@ -619,7 +619,8 @@ def kitchen_panel():
                 st.markdown(f"- **{i['qty']}×** {i['name']}")
             if o.get("notes"):
                 st.markdown(f"📝 _{o['notes']}_")
-            st.caption(f"For {o.get('name', '')} · deliver to {o.get('dropoff', '?')} · ${o.get('total', 0):.2f}")
+            price = f" · ${o['total']:.2f}" if o.get("total") else ""
+            st.caption(f"For {o.get('name', '')} · deliver to {o.get('dropoff', '?')}{price}")
             if k == "new":
                 if st.button("👩‍🍳 Start preparing", key=f"kp_{o['id']}", use_container_width=True):
                     set_kitchen(o["id"], "preparing")
