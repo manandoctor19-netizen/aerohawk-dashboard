@@ -111,7 +111,7 @@ def get_orders(limit=15):
                  "pickup_code": "4821", "total": 9.97, "notes": "extra napkins",
                  "items": [{"name": "Pepperoni slice", "qty": 2, "price": 3.99},
                            {"name": "Fountain soda", "qty": 1, "price": 1.99}]},
-                {"id": "demo0002", "name": "Joe", "restaurant": "Books & Beans Coffee Shop",
+                {"id": "demo0002", "name": "Joe", "restaurant": "Daily Specials",
                  "pickup": "Taylor Center", "dropoff": "Library", "status": "queued", "kitchen_status": "new", "order_number": 18,
                  "pickup_code": "7305", "total": 6.70, "notes": "",
                  "items": [{"name": "Iced coffee", "qty": 1, "price": 3.75},
@@ -392,7 +392,7 @@ def map_panel():
     dropoff_spots_editor(r)
 
 
-DROPOFF_BUILDINGS = ["Library", "Goodwyn Hall", "Clement Hall", "Education Building", "Taylor Center"]
+DROPOFF_BUILDINGS = ["Library", "Goodwyn Hall", "Clement Hall", "Education Building"]
 
 
 @st.cache_data(ttl=20)
